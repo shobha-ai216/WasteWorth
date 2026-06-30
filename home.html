@@ -1,0 +1,1297 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteWorth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+  body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #1b4332;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.0em;
+        }
+        header h1 .green {
+            color: #52b788;
+        }
+        header h1 .blue {
+            color: #081c15;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #edf7ed;
+        }
+        header {
+            display: fixed;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #d7efd7;
+            padding: 15px 30px;
+            box-sizing: border-box; 
+        }
+        header .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        header img {
+            height: 60px;
+            border-radius: 5px;
+        }
+        header .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #388e3c;
+        }
+       /* Header / Navbar container */
+header {
+    position: fixed;         /* keep navbar always visible */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #d9f2dc; /* same green as before */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;       /* reduced padding → slimmer navbar */
+    z-index: 1000;           /* stays above content */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* optional shadow */
+}
+
+/* Nav links container */
+header .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Nav links */
+header .nav-links a {
+    text-decoration: none;
+    color: #1b4332;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 6px 12px;   /* reduced padding for slim look */
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+/* Hover effect */
+header .nav-links a:hover {
+    background-color: #74c69d;
+    color: #ffffff;
+}
+
+/* Prevent content from hiding under navbar */
+body {
+    padding-top: 60px;  /* adjust to match header height */
+}
+
+ .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        position: relative;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        cursor: pointer;
+        background: none;
+        border: none;
+    }
+
+    .close:hover {
+        color: #ff0000;
+    }
+
+    form label {
+        display: block;
+        margin: 10px 0 5px;
+    }
+
+    form input,
+    form button {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    form button {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    form button:hover {
+        background-color: #45a049;
+    }        .hero {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 30px;
+            background-color: #e0f2e0;
+            border-radius: 8px;
+            margin: 30px;
+        }
+        .hero .text {
+            max-width: 50%;
+        }
+        .hero .text h1 {
+            font-size: 38px;
+            color: #1b5e20;
+            margin-bottom: 20px;
+        }
+        .hero .text p {
+            font-size: 18px;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+        .hero .text button {
+            background-color: #17631a;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .hero .text button:hover {
+            background-color: #0c8d12;
+        }
+        .hero img {
+            max-width: 45%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero .text {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+            .hero img {
+                max-width: 100%;
+            }
+        }
+ #notification {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #4caf50;
+        color: white;
+        padding: 15px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #notification.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.section {
+            padding: 20px;
+        }
+        
+.section {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.section h3 {
+    font-size: 24px;
+    color: #093c0f;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #f4f4f4;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+    gap: 15px;
+}
+
+form label {
+    flex-basis: 100%;
+    font-size: 14px;
+    color: #333;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+form input, form select, form textarea {
+    flex-basis: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+form button {
+    background-color: #52b788;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-basis: 100%;
+}
+
+form button:hover {
+    background-color: #2d6a4f;
+}
+
+#items-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+.product-item {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.product-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.product-item h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #2d6a4f;
+}
+
+.product-item p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.product-item button {
+    background-color: #2d6a4f;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.product-item button:hover {
+    background-color: #1b4332;
+}
+/* Modal Styles */
+.details-box {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.details-content {
+    background-color: #e6ffe6; /* Very Light Green */
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1100;
+}
+
+.details-content h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #2e7d32; /* Dark Green */
+}
+
+.details-content p {
+    font-size: 14px;
+    color: #333; /* Dark Gray for readability */
+}
+
+.close-btn {
+    background-color: #2e7d32; /* Dark Green */
+    color: #fff;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.close-btn:hover {
+    background-color: #1b5e20; /* Darker Green */
+}
+        .about {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 20px;
+    background-color: #f9fbfa;
+    color: #033b0a;
+    font-size: 1.2em;
+}
+
+.about .content {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.about img {
+    flex: 1;
+    max-width: 35%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.about h2 {
+    font-size: 2.2em; /* Larger font size for the heading */
+    margin-bottom: 20px;
+    color: #113424;
+}
+
+  
+      #contact {
+        background-color: #c5f0ba;
+        padding: 60px 20px;
+        text-align: center;
+        color: #033b0a;
+    }
+
+    #contact h2 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+    }
+
+    #contact p {
+        font-size: 1.2em;
+        margin: 10px 0;
+    }
+
+    #contact form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #contact input,
+    #contact textarea {
+        padding: 12px;
+        width: 100%;
+        max-width: 500px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1em;
+    }
+
+    #contact textarea {
+        resize: none;
+        height: 120px;
+    }
+
+    #contact button {
+        padding: 12px 25px;
+        background-color: #2d6a4f;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.1em;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    #contact button:hover {
+        background-color: #1b4332;
+        transform: scale(1.03);
+    }
+
+    @media (max-width: 600px) {
+        #contact h2 {
+            font-size: 2em;
+        }
+
+        #contact p {
+            font-size: 1em;
+        }
+    }
+       
+      footer {
+  background-color: #111;
+  color: #fff;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.footer-content h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.footer-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.socials {
+  list-style: none;
+  padding: 0;
+  display: inline-flex;
+  gap: 15px;
+}
+
+.socials li a {
+  color: #fff;
+  font-size: 18px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.socials li a:hover {
+  color: #00bcd4;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+.footer-bottom a {
+  color: #00bcd4;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
+
+.footer-menu {
+  margin-top: 10px;
+}
+
+.footer-menu .f-menu {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.footer-menu .f-menu li a {
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-menu .f-menu li a:hover {
+  color: #00bcd4;
+} 
+#submit-all {
+    background-color: #66bb6a; /* Soft Green */
+    color: white;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#submit-all:hover {
+    background-color: #4caf50; /* Darker Green */
+    transform: scale(1.05);
+}
+
+#submit-all:active {
+    background-color: #388e3c; /* Even Darker Green */
+    transform: scale(0.98);
+}
+.modals {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            width: 300px;
+            text-align: center;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+       button {
+    margin: 10px;
+    padding: 8px 16px;
+    background-color: #107428; /* Green background */
+    color: white; /* White text */
+    border: none; /* Remove default border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Pointer on hover */
+    font-size: 16px;
+    transition: background-color 0.2s ease; /* Smooth hover transition */
+}
+
+button:hover {
+    background-color: #0c4f1b; /* Darker green on hover */
+}
+
+.services {
+    background-color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: #033b0a;
+}
+
+.service-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 250px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.emoji {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    color: #2c7a7b;
+}
+
+.card p {
+    font-size: 1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .service-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+</style>
+</head>
+<body>
+<header>
+        <div class="logo-container">
+            <img src="https://i.ibb.co/NVjS01z/a-minimalistic-design-with-a-recycling-s-cdz-SNCT2-QE6e-J7nr-EMma6-A-EPo3a-Q2u-Tb-Skcc-kj8-ZANg.jpg"   alt="WasteWorth Logo">
+           <h1><span class="green">Waste</span><span class="blue">Worth</span></h1>        </div>
+        <nav class="nav-links">
+            <a href="#home"><i class="fas fa-home"></i> Home</a>
+            <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#services"><i class="fas fa-cogs"></i> Services</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="subscription.html" class="subscribe-link">Subscribe Now</a>                                </nav>
+    </header>
+    <br>
+    <br>
+       <section class="hero">
+        <div class="text">
+            <h1>Your Path to a Cleaner, Greener Tomorrow</h1>
+            <p>Join our journey of sustainability and innovation with WasteWorth.</p>
+            <button>Start Exploring</button>
+        </div>
+        <img src="https://i.ibb.co/rZgh70G/rb-6289.png" alt="Hero Image">
+    </section>
+<section id="add-item" class="section">
+    <h3>Add Your Item</h3>
+        <form id="add-item-form">
+        <label for="item-type">Item Type:</label>
+        <select id="item-type" required>
+            <option value="sellers">Sellers' Product</option>
+            <option value="exchange">Ready-to-Be-Exchanged</option>
+        </select>
+
+        <label for="waste-materials">Waste Material:</label>
+        <select id="waste-materials" onchange="updateMarketPrice()" required>
+            <option value="" disabled selected>Select a waste material</option>
+            <option value="newspaper">Newspaper</option>
+            <option value="old_books">Old Books</option>
+            <option value="cardboard">Cardboard</option>
+            <option value="mixed_paper">Mixed Paper</option>
+            <option value="pet_bottles">PET Bottles</option>
+            <option value="hdpe_scrap">HDPE Scrap</option>
+            <option value="pp_scrap">PP Scrap</option>
+            <option value="mixed_plastic">Mixed Plastic</option>
+            <option value="iron_scrap">Iron Scrap</option>
+            <option value="tin_scrap">Tin Scrap</option>
+            <option value="copper_scrap">Copper Scrap</option>
+            <option value="aluminum_scrap">Aluminum Scrap</option>
+            <option value="brass_scrap">Brass Scrap</option>
+            <option value="old_mobile_phones">Old Mobile Phones</option>
+            <option value="laptops">Laptops</option>
+            <option value="televisions_crt">Televisions (CRT)</option>
+            <option value="televisions_lcd_led">Televisions (LCD/LED)</option>
+            <option value="glass_bottles">Glass Bottles</option>
+            <option value="tyres">Tyres</option>
+            <option value="batteries">Batteries</option>
+        </select>
+  
+        <label>Market Price:</label>
+        <p id="market-price">Select a waste material to view market price.</p>
+       <label for="quantity">Enter Quantity:</label>
+<input type="number" id="quantity" placeholder="Enter amount" min="1" required>
+
+<label for="unit">Select Unit:</label>
+<select id="unit">
+    <option value="kg">Kilograms (kg)</option>
+    <option value="g">Grams (g)</option>
+    <option value="pcs">Pieces (pcs)</option>
+    <option value="L">Liters (L)</option>
+</select>        <label for="item-price">Your Price (Sellers):</label>
+        <input type="text" id="item-price" placeholder="Enter price (e.g., Rs. 100)" required />
+        <label for="item-description">Description:</label>
+        <textarea id="item-description" placeholder="Enter item description" required></textarea>
+<label for="exchange-request" id="exchange-request-label" style="display: none;">
+    What do you want in exchange?
+</label>
+<select id="exchange-request" style="display: none;">
+    <option value="" disabled selected>Select an item</option>
+    
+    <!-- Waste Items -->
+    <optgroup label="♻️ Waste Items">
+        <option value="Plastic Bottles">Plastic Bottles</option>
+        <option value="Glass Bottles">Glass Bottles</option>
+        <option value="Old Newspapers">Old Newspapers</option>
+        <option value="Used Clothes">Used Clothes</option>
+        <option value="Electronic Waste">Electronic Waste</option>
+        <option value="Books & Stationery">Books & Stationery</option>
+        <option value="Metal Scrap">Metal Scrap</option>
+        <option value="Furniture">Furniture</option>
+    </optgroup>
+
+    <!-- Easy-to-Understand Eco-Friendly Options -->
+    <optgroup label="🌿 Eco-Friendly Items">
+        <option value="Plant Sapling">🌱 Plant Sapling</option>
+        <option value="Cloth Shopping Bag">🛍️ Cloth Shopping Bag</option>
+        <option value="Reusable Water Bottle">🚰 Reusable Water Bottle</option>
+        <option value="Recycled Paper Notebook">📒 Recycled Paper Notebook</option>
+        <option value="Handmade Soap">🧼 Handmade Soap</option>
+        <option value="Organic Seeds">🌾 Organic Seeds</option>
+        <option value="Bamboo Pen or Pencil">🎍 Bamboo Pen/Pencil</option>
+        <option value="Compost Kit">🌿 Compost Kit</option>
+        <option value="Bamboo Toothbrush">🪥 Bamboo Toothbrush</option>
+        <option value="Soy Wax Candle">🕯️ Soy Wax Candle</option>
+    </optgroup>
+
+    <option value="Other">Other (Specify Below)</option>
+</select>
+<input type="text" id="other-exchange-item" style="display: none;" placeholder="Enter exchange item">   
+<label for="item-image-upload">Upload Image:</label>
+        <input type="file" id="item-image-upload" accept="image/*" required />
+
+        <button type="submit">Add Item</button>
+    </form>
+
+    <section id="items-section">
+        <h3>Added By You:</h3>
+        <div id="item-list"  class="product-list"></div>
+        <button id="submit-all" style="display: none;">Submit All</button>
+    </section>
+
+<section id="sellers-products" class="section">
+    <h3>Sellers' Products</h3>
+    <div id="sellers-list" class="product-list">
+        <div class="product-item">  
+            <img src="https://i.ibb.co/zxR2pmC/plastic-bottles.jpg" alt="Plastic Bottles">
+            <h4>Plastic Bottles</h4>
+            <p>Recyclable plastic bottles in good condition</p>
+            <p><strong>Market Price:</strong> Rs. 150</p>
+            <p><strong>Price:</strong> Rs. 100</p>
+            <button type="button" onclick="toggleDetails(this)">View Details</button>
+        </div>
+        
+        <div class="product-item">
+            <img src="https://i.ibb.co/Nyprf6n/paper-waste.jpg" alt="Paper Waste">
+            <h4>Paper Waste</h4>
+            <p>Recyclable paper waste, neatly bundled</p>
+            <p><strong>Market Price:</strong> Rs. 80</p>
+            <p><strong>Price:</strong> Rs. 50</p>
+            <button type="button"  onclick="toggleDetails(this)">View Details</button>
+        </div>
+        <div class="product-item">
+            <img src="https://i.ibb.co/Gx289yM/glassbottles.jpg" alt="Glass Bottles">
+            <h4>Glass Bottles</h4>
+            <p>Reusable glass bottles in various sizes</p>
+            <p><strong>Market Price:</strong> Rs. 250</p>
+            <p><strong>Price:</strong> Rs. 200</p>
+            <button type="button" onclick="toggleDetails(this)">View Details</button>
+        </div>
+    </div>
+</section>
+
+<section id="exchange-products" class="section">
+    <h3>Ready-to-Be-Exchanged Products</h3>
+    <div id="exchange-list" class="product-list">
+        <div class="product-item">
+            <img src="https://i.ibb.co/25gLKxT/cardboardwaste.webp" alt="Cardboard Boxes">
+            <h4>Cardboard Boxes</h4>
+            <p>Good condition cardboard boxes, ready for exchange</p>
+            <p><strong>Exchange For:</strong> Plastic Bottles</p>
+            <button type="button" onclick="toggleDetails(this)">View Details</button>
+        </div>
+       
+        <div class="product-item">
+            <img src="https://i.ibb.co/bHhG5gM/usedclothes.jpg" alt="Used Clothes">
+            <h4>Used Clothes</h4>
+            <p>Gently used clothes ready for exchange</p>
+            <p><strong>Exchange For:</strong> Paper Waste</p>
+            <button type="button" onclick="toggleDetails(this)">View Details</button>
+        </div>
+        <div class="product-item">
+            <img src="https://i.ibb.co/MfHyh8B/plasticc.webp" alt="Plastic Containers">
+            <h4>Plastic Containers</h4>
+            <p>Reusable plastic containers in various sizes</p>
+            <p><strong>Exchange For:</strong> Glass Bottles</p>
+            <button type="button" onclick="toggleDetails(this)">View Details</button>
+        </div>
+    </div>
+</section>
+
+ <div id="product-modal" class="modals">
+        <div id="modal-content"></div>
+    </div>
+    <div id="overlay" onclick="closeDetails()"></div>
+
+</section>
+
+
+
+<section class="about" section id="about">
+        <div class="content">
+            <h2>About Us</h2>
+           <p> At WasteWorth, we believe in the power of transformation. Our platform is designed to revolutionize the way we manage waste, turning it from a burden into an opportunity for growth, sustainability, and innovation.<br>
+As a forward-thinking company, we are committed to creating a cleaner and greener world by offering an easy, transparent, and efficient way to deal with waste. Whether you’re an individual looking to declutter your home or a business aiming to reduce your carbon footprint, WasteWorth has a solution for you. Our model allows users to either sell or exchange waste, ensuring that it is put to good use.<br>
+We are not just a waste management service—we are a movement toward a more sustainable future. By providing our users with the tools to recycle, repurpose, and profit from their waste, we are paving the way for a circular economy where nothing goes to waste.
+<br>
+<b>Our mission is simple:</b> To empower individuals and businesses to transform waste into valuable resources that benefit both people and the planet.</p>                    </div>
+        <img src="https://i.ibb.co/SyDjMx7/DALL-E-2025-01-18-18-19-32-A-professional-and-eco-friendly-logo-design-for-a-waste-selling-platform.webp"   alt="About Us" width="40" height="400">
+    </section>
+
+    <section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+        <div class="card">
+            <div class="emoji">🔄</div>
+            <h3>Waste Collection</h3>
+            <p>Efficient collection and aggregation of waste from homes and businesses.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">🏭</div>
+            <h3>Industrial Waste Solutions</h3>
+            <p>Specialized solutions for managing and disposing of industrial waste safely.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">🌱</div>
+            <h3>Organic Composting</h3>
+            <p>Turn organic waste into valuable compost for sustainable agriculture.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">💸</div>
+            <h3>Recyclables Marketplace</h3>
+            <p>Connect with buyers and sellers for recyclable materials with ease.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">🛠️</div>
+            <h3>Upcycling Consultancy</h3>
+            <p>Expert advice to creatively repurpose waste materials into valuable products.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">💡</div>
+            <h3>Sustainable Innovations</h3>
+            <p>Develop innovative, eco-friendly solutions for waste reduction.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">🍃</div>
+            <h3>Eco-friendly Practices</h3>
+            <p>Promote and implement environmentally conscious practices at every level.</p>
+        </div>
+    </div>
+</section>
+
+    <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 Phone: +91-9999988888</p>
+    <p>📧 Email: wasteworth@gmail.com</p>
+
+    <form action="#" method="post">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <h3>WasteWorth</h3>
+    <p>WasteWorth is a sustainable platform that empowers individuals and businesses to transform waste into valuable resources through buying, selling, and exchanging. Join us in creating a cleaner, greener future by turning waste into opportunity</p>
+    <ul class="socials">
+    <li><a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a></li>
+    <li><a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a></li>
+    <li><a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a></li>
+</ul>
+</div>
+<div class="footer-bottom">
+  <p>&copy; 2025 WasteWorth. All rights reserved.</p>
+</div>
+</footer>
+ 
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+    });
+
+
+// Check if user is logged in
+if (!localStorage.getItem("token")) {
+    alert("Please log in first!");
+    window.location.href = "index.html"; // Redirect to login page
+}
+
+// Show dropdown when needed
+function toggleExchangeInput(show) {
+    document.getElementById("exchange-request-label").style.display = show ? "block" : "none";
+    document.getElementById("exchange-request").style.display = show ? "block" : "none";
+}
+
+// Show text input if "Other" is selected
+document.getElementById("exchange-request").addEventListener("change", function () {
+    document.getElementById("other-exchange-item").style.display = (this.value === "Other") ? "block" : "none";
+});
+
+// Toggle exchange input fields based on item type
+document.getElementById("item-type").addEventListener("change", function () {
+    toggleExchangeInput(this.value === "exchange");
+});
+function toggleDetails(button) {
+    const productItem = button.closest('.product-item');
+    const productName = productItem.querySelector('h4').textContent;
+    const productDescription = getProductDetails(productName);
+    
+    document.getElementById('modal-description').innerHTML = productDescription;
+    document.getElementById('product-modal').style.display = 'flex'; // Show modal
+}
+document.addEventListener("DOMContentLoaded", function () {
+    const itemType = document.getElementById("item-type");
+    const itemPriceLabel = document.querySelector("label[for='item-price']");
+    const itemPriceInput = document.getElementById("item-price");
+
+    itemType.addEventListener("change", function () {
+        if (itemType.value === "exchange") {
+            itemPriceLabel.style.display = "none";
+            itemPriceInput.style.display = "none";
+            itemPriceInput.removeAttribute("required");
+        } else {
+            itemPriceLabel.style.display = "block";
+            itemPriceInput.style.display = "block";
+            itemPriceInput.setAttribute("required", "required");
+        }
+    });
+});
+
+// Get product details based on the product name
+function getProductDetails(name) {
+    const details = {
+        "Plastic Bottles": `
+            <strong>Seller Name:</strong> Ravi <br>
+            <strong>Seller Email:</strong> ravi@gmail.com <br>
+        `,
+    
+        "Paper Waste": `
+            <strong>Seller Name:</strong> Arjun <br>
+            <strong>Seller Email:</strong> arjun@gmail.com <br>
+        `,
+        "Glass Bottles": `
+            <strong>Seller Name:</strong> Lakshmi <br>
+            <strong>Seller Email:</strong> lakshmi@gmail.com <br>
+        `,
+        "Cardboard Boxes": `
+            <strong>Seller Name:</strong> Ambika <br>
+            <strong>Seller Email:</strong> ambika@gmail.com <br>
+        `,
+        "Used Clothes": `
+           <strong>Seller Name:</strong> Murali <br>
+            <strong>Seller Email:</strong> murali@gmail.com <br>
+        `,
+        "Plastic Containers": `
+           <strong>Seller Name:</strong> Priya Sharma <br>
+            <strong>Seller Email:</strong> priyasharma@gmail.com <br>
+        `
+    };
+
+    return details[name] || "Details not available.";
+}
+ function toggleDetails(button) {
+            const productName = button.closest('.product-item').querySelector('h4').innerText;
+            const modal = document.getElementById('product-modal');
+            const overlay = document.getElementById('overlay');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                ${getProductDetails(productName)}
+                <button type="button" onclick="showRequestSent()">Request</button>
+                <button type="button" onclick="closeDetails()">Close</button>
+            `;
+
+            modal.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        function showRequestSent() {
+            const content = document.getElementById('modal-content');
+            content.innerHTML = `
+                <p><strong>Request Sent</strong></p>
+                <button type="button" onclick="closeDetails()">Close</button>
+            `;
+        }
+
+        function closeDetails() {
+            document.getElementById('product-modal').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+const marketPrices = {
+    newspaper: "₹ 10/kg",
+    old_books: "₹ 7/kg",
+    cardboard: "₹ 4/kg",
+    mixed_paper: "₹ 5-10/kg",
+    pet_bottles: "₹ 40-50/kg",
+    hdpe_scrap: "₹ 70-75/kg",
+    pp_scrap: "₹ 35-50/kg",
+    mixed_plastic: "₹ 20-30/kg",
+    iron_scrap: "₹ 22/kg",
+    tin_scrap: "₹ 15-20/kg",
+    copper_scrap: "₹ 500/kg",
+    aluminum_scrap: "₹ 100/kg",
+    brass_scrap: "₹ 350/kg",
+    old_mobile_phones: "₹ 15-50/piece",
+    laptops: "₹ 200-800/piece",
+    televisions_crt: "₹ 100-200/piece",
+    televisions_lcd_led: "₹ 500-2000/piece",
+    glass_bottles: "₹ 5-10/kg",
+    tyres: "₹ 3/kg",
+    batteries: "₹ 80-130/kg",
+};
+
+// Update market price display
+function updateMarketPrice() {
+    const material = document.getElementById("waste-materials").value;
+    document.getElementById("market-price").textContent = `Market Price: ${marketPrices[material] || "Not Available"}`;
+}
+
+// Handle image upload
+let uploadedImageURL = "";
+document.getElementById("item-image-upload").addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            uploadedImageURL = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+// Helper functions for local storage
+function getStoredItems() {
+    return JSON.parse(localStorage.getItem("items")) || [];
+}
+
+function setStoredItems(items) {
+    localStorage.setItem("items", JSON.stringify(items));
+}
+
+// Update submit button visibility
+function updateSubmitButtonVisibility() {
+    document.getElementById("submit-all").style.display = getStoredItems().length > 0 ? "block" : "none";
+}
+
+// Load existing items on page load
+function loadItems() {
+    getStoredItems().forEach(displayItem);
+    updateSubmitButtonVisibility();
+}
+
+// Save item to local storage
+function saveItem(item) {
+    const items = getStoredItems();
+    items.push(item);
+    setStoredItems(items);
+    updateSubmitButtonVisibility();
+}
+
+function displayItem(item) {
+    const itemList = document.getElementById("item-list");
+    const newItem = document.createElement("div");
+    newItem.classList.add("product-item");
+    newItem.dataset.id = item.id;
+
+    let itemContent = `
+        <img src="${item.image || 'placeholder.png'}" alt="${item.name}" />
+        <h4>${item.name}</h4>
+        <p>Description: ${item.description}</p>
+        <p>Quantity: ${item.quantity} ${item.unit}</p>
+    `;
+
+    if (item.type === "sellers") {
+        itemContent += `
+            <p>Market Price: ${item.marketPrice}</p>
+            <p>Your Price: ₹${item.price}</p>
+        `;
+    } else if (item.type === "exchange") {
+        itemContent += `
+            <p>Exchanging for: ${item.exchangeFor}</p>
+        `;
+    }
+
+    itemContent += `<button class="delete-item">Delete</button>`;
+
+    newItem.innerHTML = itemContent;
+    itemList.appendChild(newItem);
+}
+
+
+// Handle form submission
+document.getElementById("add-item-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const materialSelect = document.getElementById("waste-materials");
+    const itemType = document.getElementById("item-type").value;
+    const itemName = materialSelect.options[materialSelect.selectedIndex].text;
+    const itemDescription = document.getElementById("item-description").value;
+    const itemPrice = document.getElementById("item-price").value;
+    const marketPrice = marketPrices[materialSelect.value] || "Not Available";
+    const quantity = document.getElementById("quantity").value;
+    const unit = document.getElementById("unit").value;
+
+    if (isNaN(quantity) || quantity <= 0) {
+        alert("Please enter a valid quantity.");
+        return;
+    }
+
+    let exchangeFor = "";
+    if (itemType === "exchange") {
+        const exchangeSelect = document.getElementById("exchange-request");
+        exchangeFor =
+            exchangeSelect.value === "Other"
+                ? document.getElementById("other-exchange-item").value
+                : exchangeSelect.value;
+    }
+
+
+    const item = {
+        id: Date.now().toString(),
+        type: itemType,
+        name: itemName,
+        description: itemDescription,
+        price: itemPrice,
+        marketPrice,
+        quantity,
+        unit,
+        exchangeFor,
+        image: uploadedImageURL || 'placeholder.png',
+    };
+
+    saveItem(item);
+    displayItem(item);
+
+    // Reset form
+    document.getElementById("add-item-form").reset();
+    document.getElementById("market-price").textContent = "Select a waste material to view market price.";
+    uploadedImageURL = "";
+});
+
+// Delete item
+document.getElementById("item-list").addEventListener("click", function(event) {
+    if (event.target.classList.contains("delete-item")) {
+        const itemId = event.target.closest(".product-item").dataset.id;
+        deleteItem(itemId);
+    }
+});
+
+function deleteItem(itemId) {
+    const items = getStoredItems().filter(item => item.id !== itemId);
+    setStoredItems(items);
+    document.querySelector(`.product-item[data-id="${itemId}"]`).remove();
+    updateSubmitButtonVisibility();
+}
+
+// Submit all items
+document.getElementById("submit-all").addEventListener("click", () => {
+    const items = getStoredItems();
+    if (items.length === 0) {
+        alert("No items to submit.");
+        return;
+    }
+
+    const confirmation = confirm("Are you sure you want to submit all items?");
+    if (confirmation) {
+        localStorage.removeItem("items");
+        document.getElementById("item-list").innerHTML = "";
+        updateSubmitButtonVisibility();
+        alert("Items submitted successfully!");
+    }
+});
+
+// Load existing items when the page loads
+loadItems();
+
+</script>
+
+
+   </body>
+</html>
